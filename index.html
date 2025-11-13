@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoTech Lanka - Your Gateway to Opportunities in Sri Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAQFCzY-FDTunbhdZy8VgJ9cgvQiSk-ncw",
+            authDomain: "infotech-8cdb7.firebaseapp.com",
+            projectId: "infotech-8cdb7",
+            storageBucket: "infotech-8cdb7.firebasestorage.app",
+            messagingSenderId: "924514009441",
+            appId: "1:924514009441:web:bf1134f586482cf9088520"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        window.db = getFirestore(app);
+    </script>
+
+    <style>
+        /* Global Styles & Variables */
+        :root {
+            --primary-blue: #1A3E6C;
+            --secondary-blue: #3B82F6;
+            --light-blue-bg: #E0F2FE;
+            --accent-yellow: #FACC15;
+            --accent-green: #10B981;
+            --text-dark: #1F2937;
+            --text-light: #4B5563;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #F9FAFB;
+        }
+
+        /* Utility classes for consistency */
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-blue);
+            border-radius: 2px;
+        }
+
+        /* Header Specific Styles */
+        .header-link {
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        .header-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent-yellow);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .header-link:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: opacity 0.3s ease, height 0.3s ease;
+        }
+
+        #mobile-menu.active {
+            height: auto;
+            opacity: 1;
+        }
+
+        /* Hero Section Enhancements */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1a527f 100%);
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: moveCircles 15s linear infinite;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: moveCircles 12s reverse linear infinite;
+        }
+
+        @media (max-width: 640px) {
+            .hero-section::before {
+                width: 100px;
+                height: 100px;
+            }
+
+            .hero-section::after {
+                width: 80px;
+                height: 80px;
+            }
+
+            @keyframes moveCircles {
+                0% {
+                    transform: translate(0, 0);
+                }
+
+                100% {
+                    transform: translate(10px, 10px);
+                }
+            }
+        }
+
+        @keyframes moveCircles {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, 20px);
+            }
+
+            50% {
+                transform: translate(0, 0);
+            }
+
+            75% {
+                transform: translate(-20px, -20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        /* Card Base Styles */
+        .base-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .base-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Category Card Specifics */
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 200px;
+        }
+
+        .category-card .icon {
+            filter: grayscale(100%);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .category-card:hover .icon {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .category-card.active-category {
+            border-color: var(--secondary-blue);
+            background-color: var(--light-blue-bg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .category-card.active-category .icon {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .category-card.active-category h3 {
+            color: var(--primary-blue);
+        }
+
+        /* Job Listing Card Specifics */
+        #jobListings div {
+            height: 500px;
+            /* Fixed height for uniformity */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #jobListings div .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 60%);
+            transition: background 0.3s ease-in-out;
+            z-index: 0;
+        }
+
+        #jobListings div:hover .card-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        #jobListings div .card-content {
+            padding: 1rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        #jobListings div img {
+            width: 100%;
+            height: 256px;
+            /* Fixed image height */
+            object-fit: cover;
+        }
+
+        #jobListings div h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        #jobListings div .deadline {
+            font-size: 0.875rem;
+            color: #f87171;
+            margin-bottom: 1rem;
+        }
+
+        #jobListings div .buttons {
+            margin-top: 1rem;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-color: var(--accent-yellow);
+            color: var(--primary-blue);
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: #FBBF24;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-link-teal {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-link-teal:hover {
+            background-color: #2563EB;
+        }
+
+        .btn-link-green {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-link-green:hover {
+            background-color: #059669;
+        }
+
+        /* Footer Specifics */
+        .footer-link {
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--secondary-blue);
+        }
+
+        /* Animation for icons in category cards on hover */
+        .category-card[data-category="govt"]:hover .icon {
+            filter: invert(0%) sepia(100%) saturate(1000%) hue-rotate(200deg) brightness(100%) contrast(100%);
+        }
+
+        .category-card[data-category="private"]:hover .icon {
+            filter: invert(0%) sepia(100%) saturate(1000%) hue-rotate(100deg) brightness(100%) contrast(100%);
+        }
+
+        .category-card[data-category="exams"]:hover .icon {
+            filter: invert(0%) sepia(100%) saturate(1000%) hue-rotate(270deg) brightness(100%) contrast(100%);
+        }
+
+        .category-card[data-category="scholarships"]:hover .icon {
+            filter: invert(0%) sepia(100%) saturate(1000%) hue-rotate(60deg) brightness(100%) contrast(100%);
+        }
+
+        .category-card[data-category="courses"]:hover .icon {
+            filter: invert(0%) sepia(100%) saturate(1000%) hue-rotate(180deg) brightness(100%) contrast(100%);
+        }
+    </style>
+
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <header class="bg-blue-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <div class="flex items-center">
+                <img src="logo.png" alt="InfoTech Lanka Logo"
+                    class="h-12 w-12 rounded-full border-2 border-yellow-400 mr-3 animate-pulse">
+                <h1 class="text-3xl font-extrabold tracking-wide">InfoTech Lanka</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-lg">
+                <a href="#home" class="header-link">Home</a>
+                <a href="#oh-plus" class="header-link">OH+</a>
+                <a href="#academy" class="header-link">Academy</a>
+                <a href="#utest" class="header-link">UTest</a>
+                <a href="#jobs-apps" class="header-link">Jobs Apps</a>
+                <a href="#contact" class="header-link">Contact</a>
+            </nav>
+            <button id="menu-toggle"
+                class="md:hidden focus:outline-none text-white p-2 rounded-md hover:bg-blue-700 transition-colors duration-200"
+                aria-label="Toggle mobile menu">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-800 text-white transition-all duration-300 ease-in-out">
+            <a href="#home" class="block py-3 px-6 hover:bg-blue-700 transition-colors duration-200">Home</a>
+            <a href="#oh-plus" class="block py-3 px-6 hover:bg-blue-700 transition-colors duration-200">OH+</a>
+            <a href="#academy" class="block py-3 px-6 hover:bg-blue-700 transition-colors duration-200">Academy</a>
+            <a href="#utest" class="block py-3 px-6 hover:bg-blue-700 transition-colors duration-200">UTest</a>
+            <a href="#jobs-apps" class="block py-3 px-6 hover:bg-blue-700 transition-colors duration-200">Jobs Apps</a>
+            <a href="#contact" class="block py-3 px-6 hover:bg-blue-700 transition-colors duration-200">Contact</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section text-white py-20 text-center">
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4 animate-fade-in-down">InfoTech Lanka</h2>
+            <p class="text-xl md:text-2xl mb-8 animate-fade-in-up">"Your Premier Hub for Jobs, Education & Tests in Sri
+                Lanka"</p>
+            <div class="space-x-4 flex justify-center flex-wrap gap-4 animate-fade-in-up delay-200">
+                <a href="#oh-plus" class="btn-primary transform hover:scale-105">Explore Opportunities</a>
+                <a href="#academy" class="btn-secondary transform hover:scale-105">Boost Your Skills</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="oh-plus" class="py-16 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading">Explore Your Opportunities</h2>
+            <div id="categoryCards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                <!-- Govt Jobs -->
+                <!-- Govt Jobs -->
+                <div data-category="govt" class="category-card base-card">
+                    <i class="fas fa-landmark text-4xl text-blue-600 mx-auto mb-4 icon"></i>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Govt Jobs</h3>
+                        <p class="text-gray-600 text-sm">Latest government job openings across Sri Lanka.</p>
+                    </div>
+                </div>
+
+                <div data-category="private" class="category-card base-card">
+                    <img src="https://img.icons8.com/ios-filled/64/50C878/organization.png" alt="Private Jobs Icon"
+                        class="mx-auto mb-4 w-16 h-16 icon" />
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Private Jobs</h3>
+                        <p class="text-gray-600 text-sm">Discover diverse private sector career paths.</p>
+                    </div>
+                </div>
+
+                <div data-category="exams" class="category-card base-card">
+                    <img src="https://img.icons8.com/ios-filled/64/8E44AD/exam.png" alt="Exams Icon"
+                        class="mx-auto mb-4 w-16 h-16 icon" />
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Exams</h3>
+                        <p class="text-gray-600 text-sm">Prepare for competitive and academic exams.</p>
+                    </div>
+                </div>
+
+                <div data-category="scholarships" class="category-card base-card">
+                    <img src="https://img.icons8.com/ios-filled/64/FACC15/diploma.png" alt="Scholarships Icon"
+                        class="mx-auto mb-4 w-16 h-16 icon" />
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Scholarships</h3>
+                        <p class="text-gray-600 text-sm">Unlock funding for your higher education.</p>
+                    </div>
+                </div>
+
+                <!-- Courses -->
+                <div data-category="courses" class="category-card base-card">
+                    <i class="fas fa-book-open text-4xl text-teal-600 mx-auto mb-4 icon"></i>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Courses</h3>
+                        <p class="text-gray-600 text-sm">Enroll in professional and academic programs.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- <input type="text" placeholder="Search listings..."
+                class="w-full md:w-1/2 mx-auto mt-8 p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                id="searchInput">
+            <div id="jobListings" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 hidden"></div>-->
+        </div>
+    </section>
+
+    <section id="academy" class="bg-gray-100 py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading">Academy: Empowering Your Future</h2>
+            <p class="text-center text-lg text-gray-700 mb-12 max-w-2xl mx-auto">
+                Our academy offers cutting-edge programs designed to equip you with the skills needed for today's
+                dynamic job market.
+                Learn from industry experts and take the next step in your career.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="base-card">
+                    <i class="fas fa-graduation-cap text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">BIT Programs</h3>
+                    <p class="text-gray-600 leading-relaxed">Comprehensive Bachelor of Information Technology courses,
+                        aligned with industry standards. Prepare for a thriving career in IT.</p>
+                    <a href="#" class="btn-link-teal mt-4">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+                <div class="base-card">
+                    <i class="fas fa-flask text-5xl text-green-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">STEM Learning</h3>
+                    <p class="text-gray-600 leading-relaxed">Specialized training in Science, Technology, Engineering,
+                        and Mathematics to foster critical thinking and innovation.</p>
+                    <a href="#" class="btn-link-green mt-4">Discover Programs <i
+                            class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+                <div class="base-card">
+                    <i class="fas fa-code text-5xl text-purple-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Professional Certifications</h3>
+                    <p class="text-gray-600 leading-relaxed">Gain industry-recognized certifications in high-demand
+                        areas
+                        like web development, cybersecurity, and data science.</p>
+                    <a href="#" class="btn-link-teal mt-4">View Certifications <i
+                            class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="btn-primary transform hover:scale-105">Explore All Academy Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="utest" class="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading">UTest: Sharpen Your Skills</h2>
+            <p class="text-center text-lg text-gray-700 mb-12 max-w-2xl mx-auto">
+                Our UTest platform provides a variety of assessments to help you evaluate your strengths and
+                identify areas for improvement, crucial for career advancement and academic success.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="base-card">
+                    <i class="fas fa-globe-asia text-5xl text-red-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">General Knowledge</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Assess your awareness of current affairs and
+                        diverse topics.</p>
+                </div>
+                <div class="base-card">
+                    <i class="fas fa-brain text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Aptitude</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Test your problem-solving and critical thinking
+                        abilities.</p>
+                </div>
+                <div class="base-card">
+                    <i class="fas fa-lightbulb text-5xl text-yellow-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">IQ</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Measure your logical reasoning and intellectual
+                        capacity.</p>
+                </div>
+                <div class="base-card">
+                    <i class="fas fa-language text-5xl text-teal-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">English Proficiency</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Evaluate your command of the English language.</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="btn-secondary transform hover:scale-105">Start a Free Test Today!</a>
+            </div>
+        </div>
+    </section>
+<!--
+    <section id="jobs-apps" class="bg-gray-100 py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading">Stay Connected: Our Mobile App</h2>
+            <p class="text-center text-lg text-gray-700 mb-12 max-w-2xl mx-auto">
+                Download our dedicated mobile application to receive instant job alerts, apply on the go,
+                and manage your career profile anytime, anywhere.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h3 class="text-3xl font-bold mb-4 text-blue-800">Your Next Opportunity, In Your Pocket.</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Our app provides a seamless experience for Browse new listings,
+                        tracking your applications, and getting personalized recommendations.
+                        Never miss a chance to advance your career!
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+                        <a href="https://play.google.com/store" target="_blank"
+                            class="btn-primary flex items-center justify-center px-6 py-3">
+                            <i class="fab fa-google-play text-xl mr-2"></i> Google Play
+                        </a>
+                        <a href="https://www.apple.com/app-store/" target="_blank"
+                            class="btn-secondary flex items-center justify-center px-6 py-3">
+                            <i class="fab fa-apple text-xl mr-2"></i> App Store
+                        </a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <img src="https://via.placeholder.com/400x400/ECEFF1/B0BEC5?text=App+Screenshot"
+                        alt="Mobile App Screenshot" class="rounded-lg shadow-xl max-w-full h-auto animate-float">
+                </div>
+            </div>
+        </div>
+    </section>-->
+
+    <section id="contact" class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-white">Get in Touch</h2>
+            <p class="text-center text-lg text-gray-300 mb-12 max-w-2xl mx-auto">
+                Have questions or need assistance? Reach out to us through the following channels.
+                We're here to help you succeed!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 rounded-lg shadow-md bg-blue-800 hover:bg-blue-700 transition-colors duration-300">
+                    <i class="fas fa-map-marker-alt text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Our Office</h3>
+                    <p class="text-gray-300">No.30/40A, Robert Gunawardana Mw, Kirulapone</p>
+                    <p class="text-gray-300">Colombo 06, Sri Lanka</p>
+                </div>
+                <div class="p-8 rounded-lg shadow-md bg-blue-800 hover:bg-blue-700 transition-colors duration-300">
+                    <i class="fas fa-envelope text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Email Us</h3>
+                    <p class="text-gray-300">infotechlk360@gmail.com</p>
+                </div>
+                <div class="p-8 rounded-lg shadow-md bg-blue-800 hover:bg-blue-700 transition-colors duration-300">
+                    <i class="fas fa-phone-alt text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Call Us</h3>
+                    <p class="text-gray-300">+94 75 6334083</p>
+
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="mailto:info@infotechlanka.lk" class="btn-primary">Send Us an Email</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4 border-b-2 border-blue-600 pb-2">InfoTech Lanka</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Your trusted partner for career growth and educational advancement in Sri Lanka.
+                    We connect talent with opportunity.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 border-b-2 border-blue-600 pb-2">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="footer-link text-gray-400 hover:text-white">Home</a></li>
+                    <li><a href="#oh-plus" class="footer-link text-gray-400 hover:text-white">Opportunity Hub</a></li>
+                    <li><a href="#academy" class="footer-link text-gray-400 hover:text-white">Academy Programs</a></li>
+                    <li><a href="#utest" class="footer-link text-gray-400 hover:text-white">Online Tests</a></li>
+                    <li><a href="#jobs-apps" class="footer-link text-gray-400 hover:text-white">Mobile App</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 border-b-2 border-blue-600 pb-2">Legal & Support</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="footer-link text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link text-gray-400 hover:text-white">Terms of Service</a></li>
+                    <li><a href="#contact" class="footer-link text-gray-400 hover:text-white">Contact Support</a></li>
+                    <li><a href="#" class="footer-link text-gray-400 hover:text-white">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4 border-b-2 border-blue-600 pb-2">Connect With Us</h3>
+                <div class="flex space-x-4 mb-4">
+                    <a href="https://web.facebook.com/profile.php?id=61552812611227" target="_blank"
+                        aria-label="Facebook"
+                        class="text-gray-400 hover:text-blue-500 transition-colors duration-300 text-2xl">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/+94756334083" target="_blank" aria-label="WhatsApp"
+                        class="text-gray-400 hover:text-green-500 transition-colors duration-300 text-2xl">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://linkedin.com/company/infotechlanka" target="_blank" aria-label="LinkedIn"
+                        class="text-gray-400 hover:text-blue-700 transition-colors duration-300 text-2xl">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://twitter.com/infotechlanka" target="_blank" aria-label="Twitter"
+                        class="text-gray-400 hover:text-blue-400 transition-colors duration-300 text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm">Follow us for the latest updates!</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 mt-8 pt-4 border-t border-gray-700">
+            <p>© <span id="current-year"></span> InfoTech Lanka. All rights reserved.</p>
+            <p class="text-xs mt-1">Crafted with <i class="fas fa-heart text-red-500 mx-1"></i> in Sri Lanka</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { collection, getDocs } from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js';
+
+        const jobListings = document.getElementById('jobListings');
+        const categoryCards = document.querySelectorAll('#categoryCards div');
+        const searchInput = document.getElementById('searchInput');
+
+        // Map Firestore collection names to display names for better UI
+        const categoryDisplayNames = {
+            'gv_vacancies': 'Government Vacancies',
+            'pv_jobs': 'Private Jobs',
+            'competitive_exams': 'Competitive Exams',
+            'courses': 'Courses',
+            'c_affairs': 'Current Affairs',
+            'daily_english': 'Daily English',
+            'gk': 'General Knowledge',
+            'it_news': 'IT News',
+            'interview_tips': 'Interview Tips',
+            'others': 'Others'
+        };
+
+        // Function to load job listings for a given category
+        async function loadJobListings(category, cardElement) {
+            categoryCards.forEach(c => c.classList.remove('active-category'));
+            if (cardElement) {
+                cardElement.classList.add('active-category');
+            }
+
+            jobListings.innerHTML = '';
+            jobListings.classList.remove('hidden');
+            jobListings.innerHTML = `
+            <div class="col-span-full text-center py-10">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600 mx-auto" style="border-top-color: var(--accent-yellow);"></div>
+                <p class="text-gray-600 mt-4 text-lg">Loading ${categoryDisplayNames[category] || category} listings...</p>
+            </div>
+        `;
+            jobListings.scrollIntoView({ behavior: 'smooth', block: 'start', offset: -100 });
+
+            try {
+                const collectionName = category;
+                const snapshot = await getDocs(collection(window.db, collectionName));
+                jobListings.innerHTML = '';
+
+                if (snapshot.empty) {
+                    jobListings.innerHTML = `
+                    <div class="col-span-full text-center py-10">
+                        <p class="text-gray-500 text-xl font-semibold mb-4">No ${categoryDisplayNames[category] || category} listings found at the moment.</p>
+                        <img src="https://img.icons8.com/ios-filled/100/A0A0A0/empty-box.png" alt="No listings" class="mx-auto mt-6 opacity-60"/>
+                        <p class="text-gray-600 mt-4">Please check back soon for new opportunities!</p>
+                    </div>
+                `;
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const deadlineDate = data.deadline && data.deadline.toDate ? data.deadline.toDate() : null;
+                    const formattedDeadline = deadlineDate ? deadlineDate.toLocaleDateString('en-LK', { year: 'numeric', month: 'long', day: 'numeric' }) : 'N/A';
+
+                    const cardElement = document.createElement('div');
+                    cardElement.className = "relative bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl hover:scale-105 transition-transform duration-300";
+                    cardElement.setAttribute('data-category', category);
+
+                    cardElement.innerHTML = `
+                    <img src="${data.image_url || 'https://via.placeholder.com/400x250/f0f0f0/cccccc?text=No+Image'}" alt="${data.title || 'Item Image'}" class="w-full h-64 object-cover" loading="lazy">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3>${data.title || 'Untitled Opportunity'}</h3>
+                        ${data.deadline ? `<p class="deadline"><i class="far fa-calendar-alt mr-1"></i> Closing Date: ${formattedDeadline}</p>` : ''}
+                        <div class="buttons">
+                            ${data.apply_link ? `<a href="${data.apply_link}" target="_blank" class="btn-link-green">Apply Now <i class="fas fa-external-link-alt ml-1 text-xs"></i></a>` : ''}
+                            ${data.more_details_link ? `<a href="${data.more_details_link}" target="_blank" class="btn-link-teal">More Info <i class="fas fa-info-circle ml-1 text-xs"></i></a>` : ''}
+                        </div>
+                    </div>
+                `;
+                    jobListings.appendChild(cardElement);
+                });
+
+                jobListings.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (error) {
+                console.error(`Error fetching ${category} data:`, error);
+                jobListings.innerHTML = `
+                <div class="col-span-full text-center py-10">
+                    <p class="text-red-500 text-xl font-semibold">Oops! Failed to load ${categoryDisplayNames[category] || category} data.</p>
+                    <p class="text-gray-600 mt-2">There was an issue connecting to our database. Please try again later.</p>
+                    <i class="fas fa-exclamation-triangle text-6xl text-red-400 mt-6 opacity-60"></i>
+                    <button class="btn-primary mt-6" onclick="loadJobListings('${category}', document.querySelector('[data-category=\"${category}\"]'))">Retry</button>
+                </div>
+            `;
+            }
+        }
+
+        // Add click event listeners to category cards
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                loadJobListings(category, card);
+            });
+        });
+
+        // Load default category (Government Vacancies) on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const defaultCategory = 'gv_vacancies'; // Set default category
+            const defaultCard = document.querySelector(`[data-category="${defaultCategory}"]`);
+            loadJobListings(defaultCategory, defaultCard);
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = jobListings.querySelectorAll('div');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p')?.textContent.toLowerCase() || '';
+                card.style.display = title.includes(searchTerm) || desc.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('active');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
